@@ -84,7 +84,7 @@ export const showcase: ShowcaseProject[] = [
 		stack: ['Angular', 'TailwindCSS', 'Supabase'],
 		url: 'https://leetuticket.vercel.app/',
 		image: leetuticketShot,
-		colors: { background: '#04202D', text: '#F2FAF6' },
+		colors: { background: '#17171A', text: '#FFD61F' },
 	},
 ];
 
