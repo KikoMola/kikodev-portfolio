@@ -4,7 +4,7 @@ export const links = {
 };
 
 export const bio =
-	'Soy Kiko. Llevo 4 años construyendo aplicaciones con Angular y TailwindCSS y, últimamente, también sus APIs con NestJS.';
+	'Soy Kiko. Llevo 5 años construyendo aplicaciones con Angular y TailwindCSS y, últimamente, también sus APIs con NestJS.';
 
 export const stack = [
 	{ label: 'Frontend', items: ['Angular', 'TypeScript', 'TailwindCSS', 'React', 'Astro'] },
