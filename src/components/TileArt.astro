@@ -1,0 +1,39 @@
+---
+import { hash, sweep, toCell } from '../lib/tiles';
+
+interface Props {
+	rows: string[];
+	background: string;
+	color: string;
+	accent: string;
+	class?: string;
+}
+
+const { rows, background, color, accent, class: className } = Astro.props;
+const size = rows.length;
+
+const pieces = rows.flatMap((row, y) =>
+	[...row].flatMap((char, x) => {
+		const { fill, corner } = toCell(char);
+		if (!fill) return [];
+		const points = sweep(fill, corner).map(([u, v]) => `${x + u},${y + v}`).join(' ');
+		return [{
+			x,
+			y,
+			points,
+			color: char === '*' ? accent : color,
+			delay: Math.round((x + (size - y)) * 28 + hash(x, y) * 120),
+			turn: hash(y, x) > 0.5 ? 180 : -90,
+		}];
+	}),
+);
+---
+
+<svg class:list={['tile-art', className]} viewBox={`0 0 ${size} ${size}`} style={`background: ${background}`} aria-hidden="true">
+	{pieces.map((piece) => (
+		<g style={`--delay: ${piece.delay}ms; --turn: ${piece.turn}deg`}>
+			<rect x={piece.x} y={piece.y} width="1" height="1" fill="none" />
+			<polygon points={piece.points} fill={piece.color} stroke={piece.color} stroke-width="0.02" />
+		</g>
+	))}
+</svg>

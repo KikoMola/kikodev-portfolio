@@ -1,0 +1,118 @@
+@font-face {
+	font-family: 'Geologica Variable';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('@fontsource-variable/geologica/files/geologica-latin-full-normal.woff2') format('woff2-variations');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--gutter: clamp(20px, 3.7vw, 72px);
+}
+
+html {
+	/* El eje SHRP corta las astas en diagonal, como el azulejo. */
+	font-variation-settings: 'SHRP' 100;
+	-webkit-text-size-adjust: 100%;
+}
+
+::selection {
+	background: #ffc629;
+	color: #0b2016;
+}
+
+:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+/* --- Escenario: sin JS o con movimiento reducido, los paneles se apilan sin más. --- */
+
+.panel {
+	position: relative;
+	min-height: 100svh;
+	overflow: hidden;
+	background: var(--bg);
+	color: var(--fg);
+}
+
+.panel:focus {
+	outline: none;
+}
+
+.panel-body {
+	min-height: 100svh;
+}
+
+.staged .stage {
+	height: calc(var(--length) * 100lvh);
+}
+
+.staged .stage-view {
+	position: sticky;
+	top: 0;
+	height: 100lvh;
+	overflow: clip;
+}
+
+.staged .panel {
+	position: absolute;
+	inset: 0;
+	min-height: 0;
+	contain: strict;
+}
+
+.staged .panel-body {
+	height: 100svh;
+	min-height: 0;
+}
+
+/* Hasta que arranca el script solo se ve la portada. */
+.staged .panel:not(:first-child) {
+	opacity: 0;
+}
+
+/* El texto de portada espera a que el muro se asiente: antes no tendría contraste. */
+@media (prefers-reduced-motion: no-preference) {
+	.js .hero-text {
+		animation: hero-text 0.5s 1.35s ease-out backwards;
+	}
+}
+
+@keyframes hero-text {
+	from {
+		opacity: 0;
+	}
+}
+
+/* --- Pictogramas de piezas --- */
+
+.tile-art g {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.tile-art g {
+		transition: transform 0.9s cubic-bezier(0.3, 0.9, 0.3, 1);
+		transition-delay: var(--delay);
+	}
+
+	.js .tile-art:not(.is-set) g {
+		transform: rotate(var(--turn)) scale(0.4);
+	}
+
+	a:hover .tile-art.is-set g {
+		transform: rotate(360deg);
+	}
+}

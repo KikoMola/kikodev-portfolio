@@ -1,16 +1,13 @@
 export const links = {
-    linkedin: 'https://www.linkedin.com/in/kikoguirado/',
-    github: 'https://github.com/KikoMola',
+	linkedin: 'https://www.linkedin.com/in/kikoguirado/',
+	github: 'https://github.com/KikoMola',
 };
 
-export const facts = [
-    { label: 'Rol', value: 'Desarrollador frontend' },
-    { label: 'Experiencia', value: '4 años con Angular y TailwindCSS' },
-    { label: 'Ahora', value: 'Aprendiendo backend con NestJS' },
-];
+export const bio =
+	'Soy Kiko. Llevo 4 años construyendo aplicaciones con Angular y TailwindCSS y, últimamente, también sus APIs con NestJS.';
 
 export const stack = [
-    { label: 'Frontend', items: ['Angular', 'TypeScript', 'TailwindCSS', 'React', 'Astro'] },
-    { label: 'Backend', items: ['NestJS', 'PostgreSQL', 'Supabase', 'Neon'] },
-    { label: 'Herramientas', items: ['Vite', 'shadcn/ui', 'Vercel', 'Git y GitHub'] },
+	{ label: 'Frontend', items: ['Angular', 'TypeScript', 'TailwindCSS', 'React', 'Astro'] },
+	{ label: 'Backend', items: ['NestJS', 'PostgreSQL', 'Supabase', 'Neon'] },
+	{ label: 'Herramientas', items: ['Vite', 'shadcn/ui', 'Vercel', 'Git y GitHub'] },
 ];

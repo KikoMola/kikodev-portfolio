@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@astrojs/tailwind": "^6.0.0",
+    "@fontsource-variable/geologica": "^5.3.1",
     "astro": "^5.2.1",
     "tailwindcss": "^3.4.17"
   }
