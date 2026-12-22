@@ -1,6 +1,6 @@
 import bricktrackShot from '../assets/projects/bricktrack.webp';
 import bulkyShot from '../assets/projects/bulky.webp';
-import kanbanhubShot from '../assets/projects/kanbanhub.png';
+import kanbanhubShot from '../assets/projects/kanbanhub.webp';
 import leetuticketShot from '../assets/projects/leetuticket.webp';
 import palcrossingShot from '../assets/projects/palcrossing.webp';
 import satisfactoryShot from '../assets/projects/satisfactory-calculator.png';
