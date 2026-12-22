@@ -44,7 +44,7 @@ const length =
 	const heroWall = new Wall(heroCanvas, {
 		wide: ['KIKO'],
 		narrow: ['KI', 'KO'],
-		colors: { grout: '#00452A', base: '#00693E', shade: '#005F38', glaze: '#F4F8F5', spark: '#FFC629' },
+		colors: { grout: '#12277C', base: '#1D3CB4', shade: '#1A36A4', glaze: '#F5F7FC', spark: '#FFC629' },
 		insets: () => ({
 			top: heroTop.offsetHeight,
 			bottom: heroCanvas.clientHeight - heroBottom.offsetTop,
@@ -63,7 +63,7 @@ const length =
 	const farewellWall = new Wall(farewell.querySelector('canvas')!, {
 		wide: ['HOLA'],
 		narrow: ['HO', 'LA'],
-		colors: { grout: '#12277C', base: '#1D3CB4', shade: '#1A36A4', glaze: '#FFC629', spark: '#F4F8F5' },
+		colors: { grout: '#12277C', base: '#1D3CB4', shade: '#1A36A4', glaze: '#FFC629', spark: '#F5F7FC' },
 	});
 	makePlayable(farewell, farewellWall);
 	const compose = () => {

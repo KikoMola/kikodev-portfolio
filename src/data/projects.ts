@@ -96,9 +96,9 @@ export const more: ListedProject[] = [
 		url: 'https://github.com/KikoMola/rag-front',
 		links: [{ label: 'Código en GitHub', url: 'https://github.com/KikoMola/rag-front' }],
 		art: {
-			background: '#00693E',
-			color: '#F4F8F5',
-			accent: '#00693E',
+			background: '#D93A14',
+			color: '#F5F7FC',
+			accent: '#D93A14',
 			rows: ['........', '.c####d.', '.#****#.', '.######.', '.#**###.', '.b####a.', '..#a....', '........'],
 		},
 	},
@@ -127,7 +127,7 @@ export const more: ListedProject[] = [
 		art: {
 			background: '#1D3CB4',
 			color: '#FFC629',
-			accent: '#F4F8F5',
+			accent: '#F5F7FC',
 			rows: ['........', '..#..#..', '.######.', '.######.', '.******.', '.******.', '.######.', '.######.'],
 		},
 	},
@@ -142,7 +142,7 @@ export const more: ListedProject[] = [
 		],
 		art: {
 			background: '#5A2A6B',
-			color: '#F4F8F5',
+			color: '#F5F7FC',
 			accent: '#FFC629',
 			rows: ['........', '........', '.....c#.', '....c#a.', '.#dc#a..', '.b##a...', '..ba....', '........'],
 		},

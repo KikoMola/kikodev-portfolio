@@ -6,7 +6,7 @@ interface Props {
 }
 ---
 
-<section id="sobre-mi" class="panel" style="--bg: #F4F8F5; --fg: #0B2016" data-panel data-hold={Astro.props.hold}>
+<section id="sobre-mi" class="panel" style="--bg: #F5F7FC; --fg: #0D1330" data-panel data-hold={Astro.props.hold}>
 	<div class="panel-body flex flex-col justify-between gap-10 px-[var(--gutter)] py-10 lg:py-[clamp(40px,7vh,84px)]">
 		<div>
 			<h2 class="sr-only">Sobre mí</h2>
@@ -15,7 +15,7 @@ interface Props {
 		<dl class="grid grid-cols-1 gap-x-10 gap-y-5 md:grid-cols-3">
 			{stack.map((group) => (
 				<div>
-					<dt class="font-semibold text-copper lg:text-xl">{group.label}</dt>
+					<dt class="font-semibold text-cobalt lg:text-xl">{group.label}</dt>
 					<dd class="mt-1 max-w-[26ch] text-pretty text-lg leading-snug lg:mt-2 lg:text-[clamp(20px,1.7vw,28px)]">{group.items.join(', ')}</dd>
 				</div>
 			))}
