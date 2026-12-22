@@ -81,7 +81,7 @@ export const showcase: ShowcaseProject[] = [
 		id: 'leetuticket',
 		title: 'LeeTuTicket',
 		description: 'Escanea tus tickets del supermercado y conviértelos en estadísticas claras de tus compras.',
-		stack: ['Angular', 'TailwindCSS', 'Supabase'],
+		stack: ['Angular', 'TailwindCSS', 'Supabase', 'Gemini'],
 		url: 'https://leetuticket.vercel.app/',
 		image: leetuticketShot,
 		colors: { background: '#17171A', text: '#FFD61F' },
