@@ -1,5 +1,6 @@
 import bricktrackShot from '../assets/projects/bricktrack.webp';
 import bulkyShot from '../assets/projects/bulky.webp';
+import fullTrackerShot from '../assets/projects/full-tracker.webp';
 import kanbanhubShot from '../assets/projects/kanbanhub.webp';
 import leetuticketShot from '../assets/projects/leetuticket.webp';
 import palcrossingShot from '../assets/projects/palcrossing.webp';
@@ -47,6 +48,16 @@ export const showcase: ShowcaseProject[] = [
 		url: 'https://kanbanhub.work/',
 		image: kanbanhubShot,
 		colors: { background: '#0B0C0E', text: '#F1F3EE' },
+	},
+	{
+		id: 'full-tracker',
+		title: 'Full Tracker',
+		description: 'Planifica las comidas de la semana y controla lo que comes y lo que gastas cada día: calcula las calorías, los macros y el precio de cada plato.',
+		stack: ['Angular', 'TailwindCSS', 'ng-primitives'],
+		url: 'https://full-tracker.vercel.app/',
+		image: fullTrackerShot,
+		wideImage: true,
+		colors: { background: '#FF9CCB', text: '#26211E' },
 	},
 	{
 		id: 'palcrossing',
