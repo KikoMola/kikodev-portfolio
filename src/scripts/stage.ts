@@ -240,7 +240,9 @@ export class Stage {
 		if (!image) return;
 		const frame = image.parentElement!;
 		const begin = this.starts[index];
-		const end = this.starts[index] + this.holds[index] + TRANSITION * 0.6;
+		// El último panel no tiene transición de salida: su recorrido acaba con él.
+		const isLast = index === this.panels.length - 1;
+		const end = begin + this.holds[index] + (isLast ? 0 : TRANSITION * 0.6);
 		const t = clamp((this.position - begin) / (end - begin));
 		const x = Math.min(0, frame.clientWidth - image.clientWidth) * t;
 		const y = Math.min(0, frame.clientHeight - image.clientHeight) * t;
