@@ -4,6 +4,7 @@ import fullTrackerShot from '../assets/projects/full-tracker.webp';
 import kanbanhubShot from '../assets/projects/kanbanhub.webp';
 import leetuticketShot from '../assets/projects/leetuticket.webp';
 import palcrossingShot from '../assets/projects/palcrossing.webp';
+import ragChatShot from '../assets/projects/rag-chat.webp';
 import satisfactoryShot from '../assets/projects/satisfactory-calculator.png';
 
 interface Project {
@@ -20,6 +21,8 @@ export interface ShowcaseProject extends Project {
 	/** Captura larga (se recorre en vertical) o apaisada (`wideImage`, se recorre en horizontal). */
 	image: ImageMetadata;
 	wideImage?: boolean;
+	/** Texto del botón si no abre la propia web, por ejemplo un repositorio. */
+	linkLabel?: string;
 	inProgress?: boolean;
 	colors: { background: string; text: string };
 }
@@ -58,6 +61,16 @@ export const showcase: ShowcaseProject[] = [
 		image: fullTrackerShot,
 		wideImage: true,
 		colors: { background: '#FF9CCB', text: '#26211E' },
+	},
+	{
+		id: 'rag-chat',
+		title: 'RAG Chat',
+		description: 'Chatea con tus documentos: organízalos en colecciones y recibe respuestas en streaming basadas solo en su contenido.',
+		stack: ['Angular', 'TailwindCSS', 'RxJS', 'SSE'],
+		url: 'https://github.com/KikoMola/rag-front',
+		linkLabel: 'Ver el código en GitHub',
+		image: ragChatShot,
+		colors: { background: '#2B49E6', text: '#FFFFFF' },
 	},
 	{
 		id: 'palcrossing',
@@ -100,19 +113,6 @@ export const showcase: ShowcaseProject[] = [
 ];
 
 export const more: ListedProject[] = [
-	{
-		title: 'RAG Chat',
-		description: 'Chatea con tus documentos: organízalos en colecciones y recibe respuestas en streaming basadas solo en su contenido.',
-		stack: ['Angular', 'TailwindCSS', 'RxJS', 'SSE'],
-		url: 'https://github.com/KikoMola/rag-front',
-		links: [{ label: 'Código en GitHub', url: 'https://github.com/KikoMola/rag-front' }],
-		art: {
-			background: '#D93A14',
-			color: '#F5F7FC',
-			accent: '#D93A14',
-			rows: ['........', '.c####d.', '.#****#.', '.######.', '.#**###.', '.b####a.', '..#a....', '........'],
-		},
-	},
 	{
 		title: 'RAG Local',
 		description: 'Motor RAG 100% local con búsqueda híbrida, OCR de documentos escaneados y modelos ejecutados en tu propia máquina.',
