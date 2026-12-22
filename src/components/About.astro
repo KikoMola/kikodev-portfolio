@@ -1,22 +1,24 @@
 ---
-import { stack } from '../data/profile';
+import { bio, stack } from '../data/profile';
+
+interface Props {
+	hold: number;
+}
 ---
 
-<section id="sobre-mi" class="mt-28 grid scroll-mt-6 grid-cols-1 gap-y-10 border-t-2 border-ink pt-4 lg:mt-40 lg:grid-cols-12 lg:gap-x-5 lg:gap-y-[72px]">
-    <span class="font-mono text-xs uppercase tracking-[0.04em] lg:col-span-3">02 / Sobre mí</span>
-    <p class="text-pretty text-[28px] font-medium leading-[1.15] tracking-[-0.03em] lg:col-span-9 lg:text-5xl lg:leading-[1.1] lg:tracking-[-0.035em]" data-reveal>
-        Soy Kiko, desarrollador frontend en Valencia. Llevo 4 años construyendo aplicaciones con Angular y TailwindCSS y, últimamente, también sus APIs con NestJS.
-    </p>
-    <div class="grid grid-cols-3 gap-x-3 sm:gap-x-5 lg:col-span-9 lg:col-start-4">
-        {stack.map((group, i) => (
-            <div class="flex flex-col gap-3.5" data-reveal style={`--reveal-delay: ${i * 90}ms`}>
-                <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">{group.label}</span>
-                <ul class="flex flex-col border-b border-ink">
-                    {group.items.map((item) => (
-                        <li class="border-t border-ink py-3 text-[15px] font-medium sm:text-lg lg:text-xl">{item}</li>
-                    ))}
-                </ul>
-            </div>
-        ))}
-    </div>
+<section id="sobre-mi" class="panel" style="--bg: #F5F7FC; --fg: #0D1330" data-panel data-hold={Astro.props.hold}>
+	<div class="panel-body flex flex-col justify-between gap-10 px-[var(--gutter)] py-10 lg:py-[clamp(40px,7vh,84px)]">
+		<div>
+			<h2 class="sr-only">Sobre mí</h2>
+			<p class="max-w-[17em] text-pretty text-[clamp(30px,min(9.8vw,5.4vh),56px)] font-semibold leading-[1.04] tracking-[-0.03em] lg:text-[clamp(30px,min(6vw,10.4vh),116px)] lg:leading-[1.02]">{bio}</p>
+		</div>
+		<dl class="grid grid-cols-1 gap-x-10 gap-y-5 md:grid-cols-3">
+			{stack.map((group) => (
+				<div>
+					<dt class="font-semibold text-cobalt lg:text-xl">{group.label}</dt>
+					<dd class="mt-1 max-w-[26ch] text-pretty text-lg leading-snug lg:mt-2 lg:text-[clamp(20px,1.7vw,28px)]">{group.items.join(', ')}</dd>
+				</div>
+			))}
+		</dl>
+	</div>
 </section>

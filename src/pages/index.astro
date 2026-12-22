@@ -1,20 +1,91 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Projects from '../components/Projects.astro';
 import About from '../components/About.astro';
-import Footer from '../components/Footer.astro';
+import ProjectPanel from '../components/ProjectPanel.astro';
+import MoreProjects from '../components/MoreProjects.astro';
+import Contact from '../components/Contact.astro';
+import { showcase } from '../data/projects';
+
+// Duración de cada panel en alturas de pantalla. Las transiciones (0.6) las reparte `stage.ts`.
+const TRANSITION = 0.6;
+const HERO_HOLD = 0.2;
+const ABOUT_HOLD = 0.5;
+const PROJECT_HOLD = 0.6;
+const length =
+	1 + HERO_HOLD + ABOUT_HOLD + showcase.length * PROJECT_HOLD + (showcase.length + 1) * TRANSITION;
 ---
 
 <Layout>
-	<div id="top" class="mx-auto max-w-[1600px] px-5 lg:px-10">
-		<Header />
-		<main>
-			<Hero />
-			<Projects />
-			<About />
-		</main>
-	</div>
-	<Footer />
+	<main>
+		<div class="stage" data-stage style={`--length: ${length.toFixed(2)}`}>
+			<div class="stage-view" data-stage-view>
+				<Hero hold={HERO_HOLD} />
+				<About hold={ABOUT_HOLD} />
+				{showcase.map((project, i) => <ProjectPanel project={project} index={i} hold={PROJECT_HOLD} />)}
+			</div>
+		</div>
+		<MoreProjects />
+	</main>
+	<Contact />
 </Layout>
+
+<script>
+	import { Stage } from '../scripts/stage';
+	import { Wall, makePlayable } from '../scripts/wall';
+	import { clamp } from '../lib/tiles';
+
+	const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+	const heroTop = hero.querySelector<HTMLElement>('[data-hero-top]')!;
+	const heroBottom = hero.querySelector<HTMLElement>('[data-hero-bottom]')!;
+	const heroCanvas = hero.querySelector('canvas')!;
+
+	let stage: Stage | undefined;
+	const heroWall = new Wall(heroCanvas, {
+		wide: ['KIKO'],
+		narrow: ['KI', 'KO'],
+		colors: { grout: '#12277C', base: '#1D3CB4', shade: '#1A36A4', glaze: '#F5F7FC', spark: '#FFC629' },
+		insets: () => ({
+			top: heroTop.offsetHeight,
+			bottom: heroCanvas.clientHeight - heroBottom.offsetTop,
+		}),
+		onLayout: (wall) => {
+			hero.style.setProperty('--word-x', `${wall.wordX}px`);
+			stage?.invalidateWall();
+		},
+	});
+	stage = new Stage(document.querySelector<HTMLElement>('[data-stage]')!, heroWall);
+	heroWall.play(300, 1600);
+	makePlayable(hero, heroWall);
+
+	// El muro final se compone a medida que se llega al fondo de la página.
+	const farewell = document.querySelector<HTMLElement>('[data-farewell]')!;
+	const farewellWall = new Wall(farewell.querySelector('canvas')!, {
+		wide: ['HOLA'],
+		narrow: ['HO', 'LA'],
+		colors: { grout: '#12277C', base: '#1D3CB4', shade: '#1A36A4', glaze: '#FFC629', spark: '#F5F7FC' },
+	});
+	makePlayable(farewell, farewellWall);
+	const compose = () => {
+		const box = farewell.getBoundingClientRect();
+		farewellWall.setMix(clamp((window.innerHeight - box.top - box.height * 0.25) / (box.height * 0.7)));
+	};
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		farewellWall.setMix(1);
+	} else {
+		window.addEventListener('scroll', compose, { passive: true });
+		compose();
+	}
+
+	const observer = new IntersectionObserver(
+		(entries) => {
+			for (const entry of entries) {
+				if (!entry.isIntersecting) continue;
+				entry.target.classList.add('is-set');
+				observer.unobserve(entry.target);
+			}
+		},
+		{ threshold: 0.35 },
+	);
+	document.querySelectorAll('.tile-art').forEach((art) => observer.observe(art));
+</script>

@@ -5,14 +5,16 @@ export default {
 	content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
 	theme: {
 		extend: {
+			// Los colores de la cerámica valenciana: azul de cobalto, amarillo de antimonio y morado de manganeso.
 			colors: {
-				paper: { DEFAULT: '#EFEDE6', deep: '#E2DFD6' },
-				ink: { DEFAULT: '#121212', muted: '#4A4843' },
-				accent: '#2B4BFF',
+				glaze: '#F5F7FC',
+				ink: { DEFAULT: '#0D1330', soft: '#4A5170' },
+				cobalt: '#1D3CB4',
+				antimony: '#FFC629',
+				manganese: '#5A2A6B',
 			},
 			fontFamily: {
-				sans: ['"Bricolage Grotesque"', ...defaultTheme.fontFamily.sans],
-				mono: ['"IBM Plex Mono"', ...defaultTheme.fontFamily.mono],
+				sans: ['"Geologica Variable"', ...defaultTheme.fontFamily.sans],
 			},
 		},
 	},
