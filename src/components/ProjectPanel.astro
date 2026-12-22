@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { project, index, hold } = Astro.props;
-const { id, title, description, stack, url, image, wideImage, inProgress, colors } = project;
+const { id, title, description, stack, url, image, wideImage, linkLabel, inProgress, colors } = project;
 ---
 
 <section
@@ -56,7 +56,7 @@ const { id, title, description, stack, url, image, wideImage, inProgress, colors
 					rel="noopener noreferrer"
 					class="mt-5 inline-flex items-center gap-3 bg-[var(--fg)] px-5 py-3.5 font-semibold text-[var(--bg)] outline-[var(--fg)] lg:mt-9 lg:px-7 lg:py-5 lg:text-xl [&:hover>svg]:rotate-[360deg]"
 				>
-					Abrir {title}
+					{linkLabel ?? `Abrir ${title}`}
 					<Arrow class="size-3.5 transition-transform duration-500" />
 				</a>
 				{inProgress && <p class="mt-3 text-[15px] font-medium lg:mt-5 lg:text-lg">Todavía en desarrollo.</p>}
