@@ -1,8 +1,10 @@
 import bricktrackShot from '../assets/projects/bricktrack.webp';
 import bulkyShot from '../assets/projects/bulky.webp';
+import citycraftShot from '../assets/projects/citycraft.webp';
 import fullTrackerShot from '../assets/projects/full-tracker.webp';
 import kanbanhubShot from '../assets/projects/kanbanhub.webp';
 import leetuticketShot from '../assets/projects/leetuticket.webp';
+import meridianoShot from '../assets/projects/meridiano.webp';
 import palcrossingShot from '../assets/projects/palcrossing.webp';
 import ragChatShot from '../assets/projects/rag-chat.webp';
 import satisfactoryShot from '../assets/projects/satisfactory-calculator.png';
@@ -81,6 +83,29 @@ export const showcase: ShowcaseProject[] = [
 		image: palcrossingShot,
 		inProgress: true,
 		colors: { background: '#FFC93D', text: '#1F1638' },
+	},
+	{
+		id: 'citycraft',
+		title: 'CityCraft',
+		description: 'Mod que convierte Minecraft en un constructor de ciudades en tiempo real: traza calles, reparte servicios y haz crecer una aldea hasta que sea una metrópolis.',
+		stack: ['Java', 'NeoForge', 'Astro'],
+		url: 'https://citycraft-wiki.vercel.app/',
+		linkLabel: 'Abrir la wiki de CityCraft',
+		image: citycraftShot,
+		wideImage: true,
+		inProgress: true,
+		colors: { background: '#56B6E6', text: '#17202A' },
+	},
+	{
+		id: 'meridiano',
+		title: 'Meridiano',
+		description: 'Mod que convierte Minecraft en una partida de civilizaciones por turnos: funda ciudades, investiga y conquista un tablero de hexágonos, contra la máquina o con más gente.',
+		stack: ['Java', 'NeoForge', 'Astro'],
+		url: 'https://civicraft-wiki.vercel.app/',
+		linkLabel: 'Abrir la wiki de Meridiano',
+		image: meridianoShot,
+		wideImage: true,
+		colors: { background: '#14203A', text: '#F2CF7A' },
 	},
 	{
 		id: 'satisfactory',

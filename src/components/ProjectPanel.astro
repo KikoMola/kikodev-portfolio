@@ -62,8 +62,8 @@ const { id, title, description, stack, url, image, wideImage, linkLabel, inProgr
 				{inProgress && <p class="mt-3 text-[15px] font-medium lg:mt-5 lg:text-lg">Todavía en desarrollo.</p>}
 			</div>
 
-			<!-- Atajo para ratón: con teclado basta con tabular entre los enlaces de cada proyecto. -->
-			<ul class="hidden flex-col items-start text-base font-medium lg:flex [@media(max-height:680px)]:hidden" aria-hidden="true">
+			<!-- En pantallas bajas va en dos columnas. Atajo para ratón: con teclado basta con tabular entre los enlaces de cada proyecto. -->
+			<ul class="hidden flex-col items-start text-base font-medium lg:flex [@media(max-height:820px)]:lg:block [@media(max-height:820px)]:columns-2 [@media(max-height:680px)]:!hidden" aria-hidden="true">
 				{showcase.map((item, i) => (
 					<li>
 						<a
