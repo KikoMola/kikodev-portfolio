@@ -87,13 +87,12 @@ export const showcase: ShowcaseProject[] = [
 	{
 		id: 'citycraft',
 		title: 'CityCraft',
-		description: 'Mod que convierte Minecraft en un constructor de ciudades en tiempo real: traza calles, reparte servicios y convierte una aldea en una metrópolis con más de 200 edificios distintos.',
+		description: 'Mod que convierte Minecraft en un constructor de ciudades en tiempo real: traza calles, vías y líneas de metro, haz crecer una aldea hasta los 8.000 vecinos y levanta diez maravillas.',
 		stack: ['Java', 'NeoForge', 'Astro'],
 		url: 'https://citycraft-wiki.vercel.app/',
 		linkLabel: 'Abrir la wiki de CityCraft',
 		image: citycraftShot,
 		wideImage: true,
-		inProgress: true,
 		colors: { background: '#56B6E6', text: '#17202A' },
 	},
 	{
